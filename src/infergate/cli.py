@@ -9,6 +9,7 @@ from pathlib import Path
 
 import uvicorn
 
+from infergate import __version__
 from infergate.app import create_app
 from infergate.bench import format_markdown_table, run_benchmark
 from infergate.embedder import create_embedder
@@ -19,6 +20,11 @@ def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="infergate",
         description="OpenAI-compatible AI gateway with routing, caching, guardrails, and OTel.",
+    )
+    parser.add_argument(
+        "--version",
+        action="version",
+        version=f"%(prog)s {__version__}",
     )
     parser.add_argument(
         "--embedder",

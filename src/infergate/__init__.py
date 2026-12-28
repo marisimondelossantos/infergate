@@ -1,5 +1,7 @@
 """infergate: OpenAI-compatible AI gateway with routing, caching, guardrails, and OTel spans."""
 
+__version__ = "0.1.0"
+
 from infergate.app import create_app
 from infergate.bench import run_benchmark
 from infergate.cache import SemanticCache
@@ -24,6 +26,7 @@ __all__ = [
     "SemanticCache",
     "TelemetryRecorder",
     "UpstreamError",
+    "__version__",
     "create_app",
     "create_embedder",
     "run_benchmark",

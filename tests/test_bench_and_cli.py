@@ -4,6 +4,7 @@ import json
 
 import pytest
 
+import infergate
 from infergate.bench import format_markdown_table, run_benchmark
 from infergate.cli import main
 
@@ -27,6 +28,14 @@ def test_benchmark_savings_cache_security_and_failover() -> None:
 
     table = format_markdown_table(rows)
     assert "| `infergate_full` |" in table
+
+
+def test_cli_version_flag(capsys: pytest.CaptureFixture[str]) -> None:
+    assert infergate.__version__ == "0.1.0"
+    with pytest.raises(SystemExit) as exc:
+        main(["--version"])
+    assert exc.value.code == 0
+    assert "infergate 0.1.0" in capsys.readouterr().out
 
 
 def test_cli_bench_json(capsys: pytest.CaptureFixture[str]) -> None:
