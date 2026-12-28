@@ -100,7 +100,7 @@ Measured locally on Windows / Python `3.12.16` (CPU only) over the built-in 60-r
 - **Semantic cache scan:** Performs a linear scan over active SQLite cache rows (fine up to ~10K entries per scope); swap to Redis Vector Search / HNSW for high-QPS multi-replica gateways.
 - **Injection rules:** Uses deterministic regex scoring for fast zero-API defense; layer an ML classifier (e.g., DeBERTa prompt-guard) when facing heavily obfuscated adversarial inputs.
 - **Token estimator:** Uses regex token estimation (`models.estimate_tokens`) for mock/fallback accounting; live upstream responses use provider-reported `usage`.
-- **Docker check:** `Dockerfile` is included, though `docker build` was not run during initial verification because the local Docker daemon was stopped.
+- **Docker verification:** `docker build -t infergate:ci .` runs in GitHub Actions CI (`ubuntu-latest`) on every push and pull request.
 
 ## License
 
