@@ -6,7 +6,7 @@ import pytest
 
 import infergate
 from infergate.bench import format_markdown_table, run_benchmark
-from infergate.cli import main
+from infergate.cli import build_parser, main
 
 
 def test_benchmark_savings_cache_security_and_failover() -> None:
@@ -43,3 +43,17 @@ def test_cli_bench_json(capsys: pytest.CaptureFixture[str]) -> None:
     payload = json.loads(capsys.readouterr().out)
     assert len(payload) == 2
     assert payload[1]["strategy"] == "infergate_full"
+
+
+def test_cli_bench_markdown_table(capsys: pytest.CaptureFixture[str]) -> None:
+    assert main(["--embedder", "hash", "bench"]) == 0
+    out = capsys.readouterr().out
+    assert "| `infergate_full` |" in out
+
+
+def test_cli_serve_parser_defaults() -> None:
+    args = build_parser().parse_args(["--embedder", "hash", "serve", "--mock", "--port", "9090"])
+    assert args.host == "127.0.0.1"
+    assert args.port == 9090
+    assert args.mock is True
+    assert args.embedder == "hash"
